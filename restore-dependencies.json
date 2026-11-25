@@ -1,0 +1,142 @@
+{
+  "capturedDate": "2026-11-24",
+  "project": "jwt-pizza",
+  "node": "24.21.0",
+  "npm": "11.19.0",
+  "lockfileVersion": 3,
+  "lockfileSha256": "93b3ac21f800da0e16f156063272f454c0b980f707108ba0a710417f8c04e206",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "playwright test",
+    "test:coverage": "nyc --reporter=json-summary --reporter=text --reporter=html playwright test"
+  },
+  "directDependencies": {
+    "preline": {
+      "group": "dependencies",
+      "requested": "^2.1.0",
+      "locked": "2.1.0",
+      "observedInstalled": "2.1.0",
+      "nodeEngine": null
+    },
+    "react": {
+      "group": "dependencies",
+      "requested": "^18.2.0",
+      "locked": "18.2.0",
+      "observedInstalled": "18.2.0",
+      "nodeEngine": ">=0.10.0"
+    },
+    "react-dom": {
+      "group": "dependencies",
+      "requested": "^18.2.0",
+      "locked": "18.2.0",
+      "observedInstalled": "18.2.0",
+      "nodeEngine": null
+    },
+    "react-router-dom": {
+      "group": "dependencies",
+      "requested": "^6.22.3",
+      "locked": "6.22.3",
+      "observedInstalled": "6.22.3",
+      "nodeEngine": ">=14.0.0"
+    },
+    "@playwright/test": {
+      "group": "devDependencies",
+      "requested": "^1.64.0",
+      "locked": "1.64.0",
+      "observedInstalled": "1.64.0",
+      "nodeEngine": ">=20"
+    },
+    "@types/node": {
+      "group": "devDependencies",
+      "requested": "^26.6.5",
+      "locked": "26.6.5",
+      "observedInstalled": "26.6.5",
+      "nodeEngine": null
+    },
+    "@types/react": {
+      "group": "devDependencies",
+      "requested": "^18.3.3",
+      "locked": "18.3.3",
+      "observedInstalled": "18.3.3",
+      "nodeEngine": null
+    },
+    "@types/react-dom": {
+      "group": "devDependencies",
+      "requested": "^18.3.0",
+      "locked": "18.3.0",
+      "observedInstalled": "18.3.0",
+      "nodeEngine": null
+    },
+    "autoprefixer": {
+      "group": "devDependencies",
+      "requested": "^10.4.19",
+      "locked": "10.4.19",
+      "observedInstalled": "10.4.19",
+      "nodeEngine": "^10 || ^12 || >=14"
+    },
+    "nyc": {
+      "group": "devDependencies",
+      "requested": "^18.0.0",
+      "locked": "18.0.0",
+      "observedInstalled": "18.0.0",
+      "nodeEngine": "20 || >=22"
+    },
+    "playwright-test-coverage": {
+      "group": "devDependencies",
+      "requested": "^1.2.12",
+      "locked": "1.2.12",
+      "observedInstalled": "1.2.12",
+      "nodeEngine": null
+    },
+    "postcss": {
+      "group": "devDependencies",
+      "requested": "^8.4.38",
+      "locked": "8.4.38",
+      "observedInstalled": "8.4.38",
+      "nodeEngine": "^10 || ^12 || >=14"
+    },
+    "tailwindcss": {
+      "group": "devDependencies",
+      "requested": "^3.4.3",
+      "locked": "3.4.3",
+      "observedInstalled": "3.4.3",
+      "nodeEngine": ">=14.0.0"
+    },
+    "typescript": {
+      "group": "devDependencies",
+      "requested": "^5.5.4",
+      "locked": "5.5.4",
+      "observedInstalled": "5.5.4",
+      "nodeEngine": ">=14.17"
+    },
+    "vite": {
+      "group": "devDependencies",
+      "requested": "^5.2.8",
+      "locked": "5.2.8",
+      "observedInstalled": "5.2.8",
+      "nodeEngine": "^18.0.0 || >=20.0.0"
+    },
+    "vite-plugin-istanbul": {
+      "group": "devDependencies",
+      "requested": "^6.0.2",
+      "locked": "6.0.2",
+      "observedInstalled": "6.0.2",
+      "nodeEngine": null
+    }
+  },
+  "gitCommit": "d3c34d85ac445795bb7beea0f4704384f91af5cf",
+  "gitBranch": "main",
+  "observedNpmInstallConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "legacy-peer-deps": false,
+    "strict-peer-deps": false,
+    "install-links": false,
+    "ignore-scripts": false,
+    "omit": [],
+    "include": [],
+    "engine-strict": false,
+    "package-lock": true
+  }
+}

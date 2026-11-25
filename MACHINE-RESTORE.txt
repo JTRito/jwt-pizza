@@ -1,0 +1,102 @@
+MACHINE RESTORE: jwt-pizza
+Captured 2026-11-24 (America/Denver).
+
+Git baseline: d3c34d85ac445795bb7beea0f4704384f91af5cf (main).
+Clone your existing origin, then check out this commit to reproduce this snapshot.
+The origin URL and local Git settings are saved in the private backup.
+
+Install Node.js 24.21.0 with npm 11.19.0 to match the observed machine.
+Verify with: node --version; npm --version
+Observed tools: Git 2.46.0.windows.1; Windows x64 build 26200; VS Code 1.146.0
+(editor optional). On other operating systems use the corresponding Node build.
+No global npm package is required by the package scripts. Global package inventory
+failed because the configured global npm directory does not exist; pm2/nodemon
+versions could not be recovered.
+
+Run commands from this project directory. Use npm ci with dev dependencies enabled
+(do not set NODE_ENV=production for development/build/tests). package-lock.json
+contains the exact transitive versions, integrity hashes, and platform variants.
+Keep it together with package.json. Do not replace npm ci with npm install when
+reproducing this snapshot. node_modules is regenerated per OS/CPU, not copied.
+Dependencies must remain available from their recorded registries. This is a
+configuration snapshot, not an offline package archive or a fresh-machine test.
+
+restore-dependencies.json records exact direct versions, installed version checks,
+runtime requirements, and the lockfile SHA-256. Check the lockfile before restoring:
+  Get-FileHash package-lock.json -Algorithm SHA256
+On Unix: sha256sum package-lock.json
+For a later revision, use that revision's lockfile and refresh this inventory.
+
+NPM CONFIGURATION
+Observed registry: https://registry.npmjs.org/; no user .npmrc was found.
+legacy-peer-deps=false, strict-peer-deps=false, install-links=false,
+ignore-scripts=false, engine-strict=false, package-lock=true; omit/include empty.
+For an explicit equivalent install, with dev dependencies enabled:
+  npm ci --install-links=false --legacy-peer-deps=false --strict-peer-deps=false --ignore-scripts=false --engine-strict=false --include=dev --include=optional --include=peer
+The no-lock containerExample exception is explained below.
+
+EXACT DIRECT DEPENDENCIES
+  preline: 2.1.0 (requested ^2.1.0)
+  react: 18.2.0 (requested ^18.2.0)
+  react-dom: 18.2.0 (requested ^18.2.0)
+  react-router-dom: 6.22.3 (requested ^6.22.3)
+  @playwright/test: 1.64.0 (requested ^1.64.0)
+  @types/node: 26.6.5 (requested ^26.6.5)
+  @types/react: 18.3.3 (requested ^18.3.3)
+  @types/react-dom: 18.3.0 (requested ^18.3.0)
+  autoprefixer: 10.4.19 (requested ^10.4.19)
+  nyc: 18.0.0 (requested ^18.0.0)
+  playwright-test-coverage: 1.2.12 (requested ^1.2.12)
+  postcss: 8.4.38 (requested ^8.4.38)
+  tailwindcss: 3.4.3 (requested ^3.4.3)
+  typescript: 5.5.4 (requested ^5.5.4)
+  vite: 5.2.8 (requested ^5.2.8)
+  vite-plugin-istanbul: 6.0.2 (requested ^6.0.2)
+
+LOCAL APPLICATION
+1. npm ci
+2. Restore/start ../jwt-pizza-service using its MACHINE-RESTORE.txt if using real data.
+3. npm run dev -- --host localhost --port 5173 --strictPort
+4. Open http://localhost:5173
+Build: npm run build; preview: npm run preview (normally port 4173).
+
+TRACKED CONFIGURATION
+.env.development:
+  VITE_PIZZA_SERVICE_URL=http://localhost:3000
+  VITE_PIZZA_FACTORY_URL=https://pizza-factory.cs329.click
+.env.production:
+  VITE_PIZZA_SERVICE_URL=https://pizza-service.cs329.click
+  VITE_PIZZA_FACTORY_URL=https://pizza-factory.cs329.click
+These files ARE tracked. VITE variables are compiled into browser code; configure
+them before building. No private key belongs in a VITE variable.
+Keep vite.config.mjs (source maps and Istanbul), tsconfig.json, tailwind.config.js,
+postcss.config.js, .nycrc.json, playwright.config.ts, and tests/testSetup.ts.
+
+TESTS
+npx playwright install chromium
+npm test
+npm run test:coverage
+The installed Playwright package selects the browser revision. On Linux, provision
+its OS packages with: npx playwright install --with-deps chromium
+Chromium only, Desktop Chrome preset, HTML report; automatic Vite server on 5173.
+CI enables two retries and one worker. Tests intercept backend calls, with a guard
+against unexpected localhost:3000 requests; real backend not needed for mocked tests.
+Use an otherwise free 5173 port to avoid reusing an unrelated Vite instance.
+
+CI / DEPLOYMENT
+.github/workflows/ci.yml uses Node 22.x (floating), npm ci, build, Chromium coverage,
+then GitHub Pages. That differs from this machine's exact Node version above.
+Restore repository Actions secrets NET_ID and FACTORY_API_KEY; private notes explain
+which values are available. Enable Pages with GitHub Actions as its build source;
+workflow deployment needs pages:write and id-token:write and github-pages environment.
+The Pages build copies dist/index.html to dist/404.html for SPA fallback.
+Coverage upload also uses jq, bc, awk, and curl on the Ubuntu runner.
+Legacy deployService.sh needs Bash, ssh/scp, a PEM key, and an Ubuntu host.
+It clears services/jwt-pizza but copies into public_html/jwt-pizza; verify the
+target's directory/proxy setup before using that script. Prefer the documented CI
+route when reproducing current deployment. No deployment was executed.
+
+IGNORED FILES
+No additional hand-authored local configuration found. node_modules, dist, coverage,
+.nyc_output, playwright-report, and test-results are generated; regenerate them.
+Private migration data lives outside this repository in ../.machine-restore-private.
