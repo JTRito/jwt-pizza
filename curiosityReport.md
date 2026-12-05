@@ -1,0 +1,15 @@
+# AWS CloudWatch Canaries
+
+Canaries are a tool offered by AWS in CloudWatch that allows automated monitoring of website functionality. They are scripts written in Node.js, Python, or Java that can check the vailability and latency of endpoints and can store load time data and screenshots of the URL. They can also monitor your website content for unauthorized changes and can be configured to alert you if they fail a certain amount of times in a certain time period. They act extremely similarly to automated Playwright tests in order to check website functionality. In fact, they utilize Playwright in order to provide programmatic access to headless browsers such as Google Chrome and Mozilla Firefox. You can even upload your own scripts to be run as a canary in CloudWatch. I learned about canaries primarily through AWS Documentation and a YouTube tutorial from AWS themselves that walked me through the basics of setting up a canary. 
+
+In order to experiment with the service, I set up a simple canary to monitor my jwt-pizza frontend at https://pizza.jtrito.click and notify me if it cannot access it. In order to do so, I navigated to CloudWatch in the AWS console, navigated to Synthetics Canaries, and chose to Create canary. To keep it simple, I opted to use a blueprint and used the Heartbeat monitoring blueprint. I directed it to the frontend, but you can have it access up to 5 endpoints through the template, potentially more if you modify the script yourself. I kept all of the default settings and opted not to use Environment Variables, but the options are there to potentially simulate logging in and ordering pizzas every few minutes. I kept the schedule to run every 5 minutes and left the Data retention as the default. You can also add tags to canaries to enable you to organize and search for them later, which I opted to do. I also set a CloudWatch alarm, with the metric set to Failed, the condition set to Greater/Equal, and the threshold set to 2 every 15 minutes. I set it to send them to a new SNS topic, and then from there I created the canary. I then let it run for a while to gather data.
+
+![screenshots](canary-screenshots.png) 
+
+As you can see, the basics run very similarly to how Playwright tests navigate through processes. 
+
+![alt text](latency.png) 
+
+Canaries even keep track of the runtime, similar to Grafana checks.
+
+I learned that canaries are an extremely useful tool to simulate user behavior and even monitor for unauthorized changes, similar to what was stated in the documentation. The ability to upload your own scripts as well is a big plus. The screenshots, latency data, and automated runs combine several of the strongest selling points of Grafana Metrics and Playwright Testing together, allowing you to catch many potential issues before they even become an issue. I can see myself potentially using these in the future when I want to ensure a consistent user experience and catch problems before they impact customers. 
