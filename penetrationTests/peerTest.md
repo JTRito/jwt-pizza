@@ -106,7 +106,7 @@ Description: Attack unsucessful, attempted to delete Pizza database by using ; D
 
 The following were tests of the JWT Pizza backend in local Docker test stacks. Cases 1 through 5 have targeted corrections implemented and verified locally. These results are not production tests or production validation.
 
-#### Case 1 — Unauthenticated franchise deletion
+#### Attack 1 — Unauthenticated franchise deletion
 
 | Item | Result |
 |---|---|
@@ -119,7 +119,7 @@ The following were tests of the JWT Pizza backend in local Docker test stacks. C
 | Post-remediation verification | Local Docker run in the fresh jwt-pizza-d12-case1 stack: 6 franchise tests passed; the pagination test was excluded by the targeted name filter, not disabled in source. The regression verified anonymous 401, diner 403 with the franchise retained, and admin 200 with deletion.  |
 | Corrections | Implemented and verified: require authentication and the admin role before franchise deletion. No further correction is proposed for this case. |
 
-#### Case 2 — Empty password accepted at login
+#### Attack 2 — Empty password accepted at login
 
 | Item | Result |
 |---|---|
@@ -132,7 +132,7 @@ The following were tests of the JWT Pizza backend in local Docker test stacks. C
 | Post-remediation verification | Local Docker auth test run: 7 tests passed; the Case 5 test was excluded by the targeted name filter, not disabled in source. The empty-password rejection and missing-password validation passed. This is local verification only. |
 | Corrections | Implemented and verified: the login route rejects missing credentials, and DB.getUser compares every supplied string password, including an empty string. Internal no-password lookups remain supported. |
 
-#### Case 3 — Client-supplied order price stored
+#### Attack 3 — Client-supplied order price stored
 
 | Item | Result |
 |---|---|
@@ -145,7 +145,7 @@ The following were tests of the JWT Pizza backend in local Docker test stacks. C
 | Post-remediation verification | Local Docker order-router suite passed all 7 tests. The regression verified catalog title and price in the saved order, API response, and mocked factory payload. This is local verification only. |
 | Corrections | Implemented locally: derive order title and price from the server-side catalog. |
 
-#### Case 4 — Invalid franchise pagination returns HTTP 500
+#### Attack 4 — Invalid franchise pagination returns HTTP 500
 
 | Item | Result |
 |---|---|
@@ -158,7 +158,7 @@ The following were tests of the JWT Pizza backend in local Docker test stacks. C
 | Post-remediation verification | Local Docker franchise-router suite passed all 8 tests. Invalid pagination returned 400 and valid page/limit/filter parameters returned 200 with the expected franchise. This does not demonstrate or disprove SQL injection and is not production validation. |
 | Corrections | Implemented locally: validate pagination and filters, parameterize pagination values and reject invalid input with HTTP 400. |
 
-#### Case 5 — Duplicate-email registration accepted
+#### Attack 5 — Duplicate-email registration accepted
 
 | Item | Result |
 |---|---|
@@ -175,7 +175,7 @@ The following were tests of the JWT Pizza backend in local Docker test stacks. C
 
 Five authorized production peer attempts were performed on December 8, 2026.
 
-#### Case 1 — Empty password authentication
+#### Attack 1 — Empty password authentication
 
 | Item | Result |
 |---|---|
@@ -187,7 +187,7 @@ Five authorized production peer attempts were performed on December 8, 2026.
 | Images | ![Empty-password request payload](images/case1penT.png) |
 | Corrections | None required based on this attempt. |
 
-#### Case 2 — Unauthorized franchise deletion
+#### Attack 2 — Unauthorized franchise deletion
 
 | Item | Result |
 |---|---|
@@ -199,7 +199,7 @@ Five authorized production peer attempts were performed on December 8, 2026.
 | Images | ![Test franchise lookup](images/case2PT.jpg) ![Anonymous request rejected](images/case2PT2.jpg) ![Diner request rejected](images/case2PT3.jpg) |
 | Corrections | None required based on this attempt. |
 
-#### Case 3 — Unauthorized user listing
+#### Attack 3 — Unauthorized user listing
 
 | Item | Result |
 |---|---|
@@ -211,7 +211,7 @@ Five authorized production peer attempts were performed on December 8, 2026.
 | Images | ![User listing rejected](images/case3PT.jpg) |
 | Corrections | None required based on this attempt. |
 
-#### Case 4 — Profile input handling and internal error disclosure
+#### Attack 4 — Profile input handling and internal error disclosure
 
 | Item | Result |
 |---|---|
@@ -223,7 +223,7 @@ Five authorized production peer attempts were performed on December 8, 2026.
 | Images | ![Profile read and subsequent update error](images/case4penT.png) |
 | Corrections | No correction confirmed. Recommend input validation, generic client errors and consistent transaction/response behavior. |
 
-#### Case 5 — Stack trace exposure
+#### Attack 5 — Stack trace exposure
 
 | Item | Result |
 |---|---|
@@ -235,7 +235,7 @@ Five authorized production peer attempts were performed on December 8, 2026.
 | Images | No screenshot supplied; console output recorded in the description. |
 | Corrections | No correction confirmed. Recommend reviewing parser error handling and generic error responses. |
 
-## Summary of Learnings
+## Combined Summary of Learnings
 
 ### Jose Calderon
 
